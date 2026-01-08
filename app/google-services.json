@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1018973189482",
+    "project_id": "registro-de-eventos-29569",
+    "storage_bucket": "registro-de-eventos-29569.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1018973189482:android:fbd1d04471da8a13c56113",
+        "android_client_info": {
+          "package_name": "br.com.antoniodev.registroeventos"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyANwterOZDYVb2RijjQ1yqnGd2IWgN3d_Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
