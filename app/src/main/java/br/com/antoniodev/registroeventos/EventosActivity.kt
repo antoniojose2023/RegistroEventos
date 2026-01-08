@@ -172,7 +172,7 @@ class EventosActivity : AppCompatActivity() {
            val dialog = AlertDialog.Builder(this)
            dialog.setTitle("Selecione uma ação")
            dialog.setMessage("Deseja excluir ou atualizar o evento? Caso não tenha solicitado, clique fora da caixa de dialogo.")
-
+           dialog.setIcon(R.drawable.icon_dialog)
            dialog.setPositiveButton("Atualizar"){ dialogInterface, _ ->
 
            }
