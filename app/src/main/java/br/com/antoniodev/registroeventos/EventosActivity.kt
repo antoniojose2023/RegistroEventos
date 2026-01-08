@@ -112,21 +112,38 @@ class EventosActivity : AppCompatActivity() {
 
         val idUsuarioLogado = firebaseAuth.currentUser?.uid.toString()
 
-        firebaseFirestore.collection("usuarios").document(idUsuarioLogado).collection("eventos").get().addOnSuccessListener { resultado ->
-                   if(resultado != null){
-                        for(documento in resultado.documents) {
-                             val evento = documento.toObject(Evento::class.java)
-                             if(evento != null){
-                                   eventos.add(evento)
-                             }
-                        }
+//        firebaseFirestore.collection("usuarios").document(idUsuarioLogado).collection("eventos").get().addOnSuccessListener { resultado ->
+//                   if(resultado != null){
+//                        for(documento in resultado.documents) {
+//                             val evento = documento.toObject(Evento::class.java)
+//                             if(evento != null){
+//                                   eventos.add(evento)
+//                             }
+//                        }
+//
+//                        adapterEvento.eventos = eventos
+//                        adapterEvento.notifyDataSetChanged()
+//                   }
+//            }.addOnFailureListener {
+//                showMessage("Erro ao recuperar eventos: ${it.message}")
+//            }
 
-                        adapterEvento.eventos = eventos
-                        adapterEvento.notifyDataSetChanged()
-                   }
-            }.addOnFailureListener {
-                showMessage("Erro ao recuperar eventos: ${it.message}")
+
+        firebaseFirestore.collection("usuarios").document(idUsuarioLogado).collection("eventos").addSnapshotListener { values, erro ->
+            if(erro == null){
+                for(documento in values?.documents!!) {
+                    val evento = documento.toObject(Evento::class.java)
+                    if(evento != null){
+                        eventos.add(evento)
+                    }
+                }
+
+                adapterEvento.eventos = eventos
+                adapterEvento.notifyDataSetChanged()
+            }else{
+                showMessage("Erro ao recuperar eventos: ${erro.message}")
             }
+        }
 
     }
 
